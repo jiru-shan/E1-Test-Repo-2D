@@ -65,16 +65,18 @@ public class PlayerController : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
+        Debug.Log("trigger occurred");
         if (collision.gameObject.CompareTag("Collectible"))
         {
             score ++;
-            collision.gameObject.SetActive(false);
+            //collision.gameObject.SetActive(false);
+            Destroy(collision.gameObject);
         }
     }
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        Debug.Log("Trigger occurred");
+        Debug.Log("Collision occurred");
         if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = true;
