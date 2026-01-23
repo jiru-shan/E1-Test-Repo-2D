@@ -25,22 +25,9 @@ public class PlayerController : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
-    void OnJump()
-    {
-        if (isGrounded)
-        {
-            rb.AddForce(new Vector2(0, 300));
-            animator.SetBool("isJumping", true);
-        }
-        else if (numAirJumps > 0)
-        {
-            rb.AddForce(new Vector2(0, 300));
-            numAirJumps --;
-        }
-    }
-
     void OnMove(InputValue value)
     {
+        Debug.Log("Move called");
         Vector2 v = value.Get<Vector2>();
 
         movementX = v.x;
@@ -66,6 +53,13 @@ public class PlayerController : MonoBehaviour
         if (isGrounded && movementY > 0)
         {
             rb.AddForce(new Vector2(0, 100));
+            animator.SetBool("isJumping", true);
+        }
+        else if (movementY > 0 && numAirJumps > 0 && rb.linearVelocity.y < 0)
+        {
+            rb.AddForce(new Vector2(0, 300));
+            numAirJumps--;
+            animator.SetBool("isJumping", true);
         }
     }
 
@@ -80,6 +74,7 @@ public class PlayerController : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
+        Debug.Log("Trigger occurred");
         if (collision.gameObject.CompareTag("Ground"))
         {
             isGrounded = true;
